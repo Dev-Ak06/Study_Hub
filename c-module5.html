@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming - Module 5 | Study Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>C Programming</h1>
+    <p>Module 5: Structured Data Types, File Handling & System Interface</p>
+</header>
+
+<main>
+
+    <a href="c.html">← Back to C Programming</a>
+
+    <section>
+        <h2>1. Introduction to Structures</h2>
+
+        <p>
+            A structure is a user-defined data type in C that allows us to
+            combine different types of data under a single name.
+        </p>
+
+        <p>
+            For example, a student may have a name, roll number and marks.
+            These values have different data types but can be stored together
+            using a structure.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>struct structure_name
+{
+    data_type member1;
+    data_type member2;
+    data_type member3;
+};</code></pre>
+
+        <h3>Example</h3>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+struct Student
+{
+    int roll;
+    char name[30];
+    float marks;
+};
+
+int main()
+{
+    struct Student s1;
+
+    s1.roll = 101;
+    s1.marks = 85.5;
+
+    printf("Roll: %d\n", s1.roll);
+    printf("Marks: %.2f\n", s1.marks);
+
+    return 0;
+}</code></pre>
+
+        <h3>Important Points</h3>
+        <ul>
+            <li>A structure is declared using the <code>struct</code> keyword.</li>
+            <li>Members can have different data types.</li>
+            <li>Each member is accessed using the dot (.) operator.</li>
+            <li>The structure declaration ends with a semicolon.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. Structure Initialization</h2>
+
+        <p>
+            Structure initialization means assigning values to its members
+            at the time of declaration.
+        </p>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+struct Student
+{
+    int roll;
+    char name[20];
+    float marks;
+};
+
+int main()
+{
+    struct Student s1 = {101, "Rahul", 90.5};
+
+    printf("Roll: %d\n", s1.roll);
+    printf("Name: %s\n", s1.name);
+    printf("Marks: %.2f\n", s1.marks);
+
+    return 0;
+}</code></pre>
+    </section>
+
+    <section>
+        <h2>3. Array of Structures</h2>
+
+        <p>
+            An array of structures stores multiple records of the same
+            structure type.
+        </p>
+
+        <p>
+            It is useful for storing the details of multiple students,
+            employees or products.
+        </p>
+
+        <h3>Example</h3>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+struct Student
+{
+    int roll;
+    float marks;
+};
+
+int main()
+{
+    struct Student s[3];
+    int i;
+
+    for(i = 0; i &lt; 3; i++)
+    {
+        printf("Enter roll and marks: ");
+        scanf("%d %f", &amp;s[i].roll, &amp;s[i].marks);
+    }
+
+    for(i = 0; i &lt; 3; i++)
+    {
+        printf("%d %.2f\n", s[i].roll, s[i].marks);
+    }
+
+    return 0;
+}</code></pre>
+
+        <h3>Key Concept</h3>
+        <p>
+            Each array element represents one complete structure record.
+            Members are accessed using both the array index and dot operator.
+        </p>
+
+        <pre><code>s[0].roll
+s[1].marks</code></pre>
+    </section>
+
+    <section>
+        <h2>4. Pointer to Structure</h2>
+
+        <p>
+            A pointer to structure stores the address of a structure variable.
+            It allows members to be accessed through a pointer.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>struct Student *ptr;</code></pre>
+
+        <h3>Example</h3>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+struct Student
+{
+    int roll;
+    float marks;
+};
+
+int main()
+{
+    struct Student s1 = {101, 88.5};
+    struct Student *ptr;
+
+    ptr = &amp;s1;
+
+    printf("Roll: %d\n", ptr-&gt;roll);
+    printf("Marks: %.2f\n", ptr-&gt;marks);
+
+    return 0;
+}</code></pre>
+
+        <h3>Arrow Operator</h3>
+        <p>
+            The arrow operator ( -&gt; ) is used to access structure members
+            through a pointer.
+        </p>
+
+        <pre><code>ptr-&gt;roll</code></pre>
+
+        <p>It is equivalent to:</p>
+
+        <pre><code>(*ptr).roll</code></pre>
+    </section>
+
+    <section>
+        <h2>5. Introduction to File Handling</h2>
+
+        <p>
+            File handling allows a program to store data permanently in a file
+            and retrieve it later.
+        </p>
+
+        <p>
+            Unlike variables, which generally hold data temporarily during
+            program execution, files can preserve information after the
+            program terminates.
+        </p>
+
+        <h3>Advantages</h3>
+        <ul>
+            <li>Permanent storage of data</li>
+            <li>Easy retrieval of stored information</li>
+            <li>Handling large amounts of data</li>
+            <li>Sharing data between program executions</li>
+        </ul>
+
+        <h3>File Pointer</h3>
+
+        <p>
+            In C, a file is handled using a pointer of type FILE.
+            The FILE type is defined in the stdio.h header file.
+        </p>
+
+        <pre><code>FILE *fp;</code></pre>
+    </section>
+
+    <section>
+        <h2>6. Opening and Closing a File</h2>
+
+        <h3>fopen()</h3>
+
+        <p>
+            The fopen() function opens a file and returns a file pointer.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>FILE *fp;
+fp = fopen("filename", "mode");</code></pre>
+
+        <h3>File Opening Modes</h3>
+
+        <table>
+            <tr>
+                <th>Mode</th>
+                <th>Meaning</th>
+            </tr>
+            <tr>
+                <td>r</td>
+                <td>Open an existing file for reading</td>
+            </tr>
+            <tr>
+                <td>w</td>
+                <td>Open for writing; creates or truncates the file</td>
+            </tr>
+            <tr>
+                <td>a</td>
+                <td>Open for appending; creates if needed</td>
+            </tr>
+            <tr>
+                <td>r+</td>
+                <td>Open an existing file for reading and writing</td>
+            </tr>
+            <tr>
+                <td>w+</td>
+                <td>Open for reading and writing; creates or truncates</td>
+            </tr>
+            <tr>
+                <td>a+</td>
+                <td>Open for reading and appending; creates if needed</td>
+            </tr>
+        </table>
+
+        <h3>fclose()</h3>
+
+        <p>
+            The fclose() function closes an opened file and releases
+            associated resources.
+        </p>
+
+        <pre><code>fclose(fp);</code></pre>
+
+        <h3>Important</h3>
+        <p>
+            Always check whether fopen() returned NULL before using the file.
+        </p>
+    </section>
+
+    <section>
+        <h2>7. Writing Data to a File</h2>
+
+        <p>
+            The fprintf() function writes formatted data to a file.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>fprintf(file_pointer, "format", variables);</code></pre>
+
+        <h3>Example</h3>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    FILE *fp;
+
+    fp = fopen("student.txt", "w");
+
+    if(fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    fprintf(fp, "Hello Study Hub\n");
+    fprintf(fp, "C Programming File Handling");
+
+    fclose(fp);
+
+    return 0;
+}</code></pre>
+
+        <p>
+            This program creates or overwrites student.txt and writes
+            the given text into it.
+        </p>
+    </section>
+
+    <section>
+        <h2>8. Reading Data from a File</h2>
+
+        <p>
+            The fscanf() function reads formatted data from a file.
+        </p>
+
+        <h3>Example</h3>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    FILE *fp;
+    char name[30];
+    int roll;
+
+    fp = fopen("student.txt", "r");
+
+    if(fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    if(fscanf(fp, "%29s %d", name, &amp;roll) == 2)
+    {
+        printf("Name: %s\n", name);
+        printf("Roll: %d\n", roll);
+    }
+
+    fclose(fp);
+
+    return 0;
+}</code></pre>
+
+        <p>
+            fscanf() returns the number of successfully read items.
+            Always check its return value when reading data.
+        </p>
+    </section>
+
+    <section>
+        <h2>9. Character-Based File Handling</h2>
+
+        <h3>fputc()</h3>
+        <p>Writes one character to a file.</p>
+
+        <pre><code>fputc('A', fp);</code></pre>
+
+        <h3>fgetc()</h3>
+        <p>Reads one character from a file.</p>
+
+        <pre><code>ch = fgetc(fp);</code></pre>
+
+        <h3>Example: Read a File Character by Character</h3>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    FILE *fp;
+    int ch;
+
+    fp = fopen("data.txt", "r");
+
+    if(fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    while((ch = fgetc(fp)) != EOF)
+    {
+        putchar(ch);
+    }
+
+    fclose(fp);
+
+    return 0;
+}</code></pre>
+
+        <p>
+            EOF means End Of File. The loop stops when no more characters
+            are available to read.
+        </p>
+    </section>
+
+    <section>
+        <h2>10. Binary File Handling</h2>
+
+        <p>
+            Binary files store data in binary form rather than as
+            human-readable text.
+        </p>
+
+        <h3>fwrite()</h3>
+        <p>Writes blocks of data to a file.</p>
+
+        <h3>fread()</h3>
+        <p>Reads blocks of data from a file.</p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>fwrite(&amp;variable, size, count, fp);
+fread(&amp;variable, size, count, fp);</code></pre>
+
+        <h3>Example</h3>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+struct Student
+{
+    int roll;
+    float marks;
+};
+
+int main()
+{
+    FILE *fp;
+    struct Student s1 = {101, 85.5};
+    struct Student s2;
+
+    fp = fopen("student.dat", "wb");
+
+    if(fp == NULL)
+        return 1;
+
+    fwrite(&amp;s1, sizeof(s1), 1, fp);
+    fclose(fp);
+
+    fp = fopen("student.dat", "rb");
+
+    if(fp == NULL)
+        return 1;
+
+    if(fread(&amp;s2, sizeof(s2), 1, fp) == 1)
+    {
+        printf("%d %.2f\n", s2.roll, s2.marks);
+    }
+
+    fclose(fp);
+
+    return 0;
+}</code></pre>
+
+        <p>
+            Binary files are useful for storing records and structured data.
+            Their contents may not be directly readable in a text editor.
+        </p>
+    </section>
+
+    <section>
+        <h2>11. File Positioning Functions</h2>
+
+        <p>
+            File positioning functions help move or check the current
+            position inside a file.
+        </p>
+
+        <table>
+            <tr>
+                <th>Function</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>fseek()</td>
+                <td>Moves the file position indicator</td>
+            </tr>
+            <tr>
+                <td>ftell()</td>
+                <td>Returns the current file position</td>
+            </tr>
+            <tr>
+                <td>rewind()</td>
+                <td>Moves the file position back to the beginning</td>
+            </tr>
+        </table>
+
+        <h3>Example</h3>
+
+        <pre><code>fseek(fp, 0, SEEK_SET);</code></pre>
+
+        <p>
+            SEEK_SET means beginning of the file.
+            SEEK_CUR means current position.
+            SEEK_END means end of the file.
+        </p>
+
+        <pre><code>long position = ftell(fp);
+
+rewind(fp);</code></pre>
+    </section>
+
+    <section>
+        <h2>12. System Interface Basics</h2>
+
+        <p>
+            A system interface provides a way for a program to interact
+            with the operating system and system resources.
+        </p>
+
+        <p>
+            In C programming, programs may use standard library functions
+            and operating-system-specific facilities to perform tasks such
+            as file operations, process management and input/output.
+        </p>
+
+        <h3>Command-Line Arguments</h3>
+
+        <p>
+            Command-line arguments allow values to be passed to a program
+            when it starts.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <pre><code>int main(int argc, char *argv[])</code></pre>
+
+        <ul>
+            <li><code>argc</code> stores the number of arguments.</li>
+            <li><code>argv</code> stores the arguments as strings.</li>
+            <li><code>argv[0]</code> usually contains the program name.</li>
+        </ul>
+
+        <h3>Example</h3>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[])
+{
+    int i;
+
+    printf("Argument count: %d\n", argc);
+
+    for(i = 0; i &lt; argc; i++)
+    {
+        printf("%s\n", argv[i]);
+    }
+
+    return 0;
+}</code></pre>
+
+        <p>
+            Example execution:
+        </p>
+
+        <pre><code>program.exe Hello C</code></pre>
+
+        <p>
+            The program receives the command-line values as strings.
+        </p>
+
+        <h3>Standard Library and System Calls</h3>
+
+        <ul>
+            <li>
+                Standard library functions are provided by C libraries,
+                such as printf(), fopen() and malloc().
+            </li>
+            <li>
+                System calls provide services from the operating system.
+                Their interfaces depend on the operating system.
+            </li>
+            <li>
+                Standard C programs are more portable when they use
+                standard library functions rather than OS-specific APIs.
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>13. Important Exam Questions</h2>
+
+        <h3>Short Questions</h3>
+        <ol>
+            <li>Define a structure in C.</li>
+            <li>What is structure initialization?</li>
+            <li>What is an array of structures?</li>
+            <li>What is a pointer to structure?</li>
+            <li>Explain the dot and arrow operators.</li>
+            <li>What is file handling?</li>
+            <li>Define a file pointer.</li>
+            <li>What is the purpose of fopen() and fclose()?</li>
+            <li>Differentiate between r, w and a modes.</li>
+            <li>What is the difference between text and binary files?</li>
+            <li>What are EOF and fgetc()?</li>
+            <li>Explain fseek(), ftell() and rewind().</li>
+            <li>What are command-line arguments?</li>
+        </ol>
+
+        <h3>Long Questions</h3>
+        <ol>
+            <li>Explain structures with syntax and example.</li>
+            <li>Write a C program to store and display student records using an array of structures.</li>
+            <li>Explain pointers to structures with an example.</li>
+            <li>Explain file opening modes in C.</li>
+            <li>Write a program to write and read data from a text file.</li>
+            <li>Explain character-based and formatted file handling functions.</li>
+            <li>Explain binary file handling using fread() and fwrite().</li>
+            <li>Explain file positioning functions with examples.</li>
+            <li>Explain command-line arguments with a C program.</li>
+        </ol>
+
+        <h3>Programming Practice</h3>
+        <ol>
+            <li>Create a structure to store student details and display them.</li>
+            <li>Store the details of five students using an array of structures.</li>
+            <li>Find the student with the highest marks using structures.</li>
+            <li>Write student details into a text file.</li>
+            <li>Read and display student details from a file.</li>
+            <li>Copy the contents of one text file into another.</li>
+            <li>Count the number of characters in a file.</li>
+            <li>Store and retrieve a structure record using binary file handling.</li>
+        </ol>
+    </section>
+
+</main>
+
+<footer>
+    <p>Study Hub |  CSE</p>
+</footer>
+
+</body>
+</html>

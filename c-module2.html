@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming - Module 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Module 2: Problem Solving & Introduction to C Programming</h1>
+    <p>C Programming | First Year CSE</p>
+</header>
+
+<main>
+    <a href="c.html">← Back to C Programming</a>
+    <hr>
+
+    <section>
+        <h2>1. Problem Solving</h2>
+
+        <h3>What is Problem Solving?</h3>
+        <p>Problem solving is the process of identifying a problem, analyzing it, and developing a logical solution using a systematic approach.</p>
+
+        <h3>Steps in Problem Solving</h3>
+        <ol>
+            <li>Understand and define the problem.</li>
+            <li>Analyze the problem and identify inputs and outputs.</li>
+            <li>Develop an algorithm.</li>
+            <li>Represent the solution using a flowchart or pseudocode.</li>
+            <li>Write the program in a programming language.</li>
+            <li>Test and debug the program.</li>
+            <li>Maintain and improve the program.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>2. Algorithm</h2>
+
+        <h3>Definition</h3>
+        <p>An algorithm is a finite sequence of clear and logical steps used to solve a particular problem.</p>
+
+        <h3>Characteristics of an Algorithm</h3>
+        <ul>
+            <li><b>Input:</b> Accepts zero or more inputs.</li>
+            <li><b>Output:</b> Produces at least one result.</li>
+            <li><b>Definiteness:</b> Every step must be clear and unambiguous.</li>
+            <li><b>Finiteness:</b> Must terminate after a finite number of steps.</li>
+            <li><b>Effectiveness:</b> Each step must be simple and executable.</li>
+        </ul>
+
+        <h3>Example: Algorithm to Add Two Numbers</h3>
+        <ol>
+            <li>Start.</li>
+            <li>Input two numbers A and B.</li>
+            <li>Calculate SUM = A + B.</li>
+            <li>Display SUM.</li>
+            <li>Stop.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>3. Flowchart</h2>
+
+        <h3>Definition</h3>
+        <p>A flowchart is a graphical representation of an algorithm using standard symbols connected by arrows.</p>
+
+        <h3>Common Flowchart Symbols</h3>
+        <table>
+            <tr>
+                <th>Symbol Shape</th>
+                <th>Name</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>Oval</td>
+                <td>Terminal</td>
+                <td>Start or Stop</td>
+            </tr>
+            <tr>
+                <td>Rectangle</td>
+                <td>Process</td>
+                <td>Calculation or instruction</td>
+            </tr>
+            <tr>
+                <td>Parallelogram</td>
+                <td>Input/Output</td>
+                <td>Read input or display output</td>
+            </tr>
+            <tr>
+                <td>Diamond</td>
+                <td>Decision</td>
+                <td>Condition checking</td>
+            </tr>
+            <tr>
+                <td>Arrow</td>
+                <td>Flow Line</td>
+                <td>Shows direction of execution</td>
+            </tr>
+        </table>
+
+        <h3>Flowchart: Add Two Numbers</h3>
+        <pre>
+        +---------+
+        |  Start  |
+        +---------+
+             |
+             v
+       / Input A, B /
+             |
+             v
+       +-----------+
+       | SUM = A+B |
+       +-----------+
+             |
+             v
+       / Display SUM /
+             |
+             v
+        +---------+
+        |  Stop   |
+        +---------+
+        </pre>
+    </section>
+
+    <section>
+        <h2>4. Pseudocode</h2>
+
+        <h3>Definition</h3>
+        <p>Pseudocode is an informal, language-independent way of describing the steps of a program using simple statements similar to programming logic.</p>
+
+        <h3>Example: Find the Larger of Two Numbers</h3>
+        <pre>
+BEGIN
+    INPUT A, B
+
+    IF A > B THEN
+        PRINT A
+    ELSE
+        PRINT B
+    END IF
+END
+        </pre>
+
+        <h3>Advantages of Pseudocode</h3>
+        <ul>
+            <li>Easy to understand.</li>
+            <li>Independent of programming language.</li>
+            <li>Helps develop program logic.</li>
+            <li>Easy to convert into actual code.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>5. Procedural vs Structured Programming</h2>
+
+        <h3>Procedural Programming</h3>
+        <p>Procedural programming organizes a program into procedures or functions that perform specific tasks.</p>
+
+        <h3>Structured Programming</h3>
+        <p>Structured programming uses clear control structures such as sequence, selection, and iteration to create programs that are easier to understand, test, and maintain.</p>
+
+        <table>
+            <tr>
+                <th>Procedural Programming</th>
+                <th>Structured Programming</th>
+            </tr>
+            <tr>
+                <td>Organizes code around procedures or functions.</td>
+                <td>Organizes logic using structured control flow and functions.</td>
+            </tr>
+            <tr>
+                <td>May use different control-flow approaches.</td>
+                <td>Emphasizes sequence, selection, and iteration.</td>
+            </tr>
+            <tr>
+                <td>Focuses on step-by-step procedures.</td>
+                <td>Focuses on clarity, modularity, and maintainability.</td>
+            </tr>
+        </table>
+
+        <p>C supports procedural programming and structured programming techniques.</p>
+    </section>
+
+    <section>
+        <h2>6. Introduction to C Language</h2>
+
+        <h3>What is C?</h3>
+        <p>C is a general-purpose, procedural programming language developed by Dennis Ritchie at Bell Laboratories in the early 1970s.</p>
+
+        <h3>Features of C</h3>
+        <ul>
+            <li>Simple and efficient.</li>
+            <li>Portable across different systems with suitable compilation.</li>
+            <li>Supports structured programming.</li>
+            <li>Provides functions and pointers.</li>
+            <li>Offers low-level memory access features.</li>
+            <li>Widely used in system programming and embedded systems.</li>
+        </ul>
+
+        <h3>Basic Structure of a C Program</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    printf("Hello World");
+
+    return 0;
+}
+        </pre>
+
+        <h3>Explanation</h3>
+        <ul>
+            <li><b>#include &lt;stdio.h&gt;:</b> Includes standard input/output declarations.</li>
+            <li><b>int main():</b> The main function where program execution begins.</li>
+            <li><b>printf():</b> Displays output on the screen.</li>
+            <li><b>return 0:</b> Indicates successful program termination.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>7. Keywords and Identifiers</h2>
+
+        <h3>Keywords</h3>
+        <p>Keywords are reserved words in C that have predefined meanings and cannot be used as variable names.</p>
+
+        <h3>Examples</h3>
+        <pre>
+int
+float
+char
+if
+else
+for
+while
+return
+void
+switch
+        </pre>
+
+        <h3>Identifiers</h3>
+        <p>Identifiers are names given to variables, functions, arrays, and other user-defined elements in a program.</p>
+
+        <h3>Rules for Identifiers</h3>
+        <ul>
+            <li>Must begin with a letter or underscore.</li>
+            <li>Can contain letters, digits, and underscores.</li>
+            <li>Cannot contain spaces or special symbols such as @ and #.</li>
+            <li>Cannot be a C keyword.</li>
+            <li>C is case-sensitive.</li>
+        </ul>
+
+        <h3>Valid and Invalid Identifiers</h3>
+        <table>
+            <tr>
+                <th>Identifier</th>
+                <th>Validity</th>
+            </tr>
+            <tr><td>total</td><td>Valid</td></tr>
+            <tr><td>marks1</td><td>Valid</td></tr>
+            <tr><td>_count</td><td>Valid</td></tr>
+            <tr><td>1number</td><td>Invalid</td></tr>
+            <tr><td>float</td><td>Invalid - keyword</td></tr>
+            <tr><td>total marks</td><td>Invalid - contains space</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>8. Variable Naming and Hungarian Notation</h2>
+
+        <h3>Variable</h3>
+        <p>A variable is a named memory location used to store a value that may change during program execution.</p>
+
+        <h3>Hungarian Notation</h3>
+        <p>Hungarian notation is a naming convention in which a variable name may include a prefix indicating its data type or purpose.</p>
+
+        <table>
+            <tr>
+                <th>Prefix</th>
+                <th>Meaning</th>
+                <th>Example</th>
+            </tr>
+            <tr><td>i</td><td>Integer</td><td>iAge</td></tr>
+            <tr><td>f</td><td>Float</td><td>fSalary</td></tr>
+            <tr><td>c</td><td>Character</td><td>cGrade</td></tr>
+            <tr><td>d</td><td>Double</td><td>dAverage</td></tr>
+            <tr><td>str</td><td>String or character array</td><td>strName</td></tr>
+        </table>
+
+        <p>Hungarian notation is a naming convention, not a requirement of the C language.</p>
+    </section>
+
+    <section>
+        <h2>9. Data Types in C</h2>
+
+        <h3>Basic Data Types</h3>
+        <table>
+            <tr>
+                <th>Data Type</th>
+                <th>Purpose</th>
+                <th>Example</th>
+            </tr>
+            <tr><td>int</td><td>Integer values</td><td>int age = 18;</td></tr>
+            <tr><td>char</td><td>Character values</td><td>char grade = 'A';</td></tr>
+            <tr><td>float</td><td>Single-precision floating-point values</td><td>float price = 12.5f;</td></tr>
+            <tr><td>double</td><td>Double-precision floating-point values</td><td>double pi = 3.14159;</td></tr>
+            <tr><td>void</td><td>No value or no specific type</td><td>void display(void);</td></tr>
+        </table>
+
+        <h3>Type Modifiers</h3>
+        <ul>
+            <li>short</li>
+            <li>long</li>
+            <li>signed</li>
+            <li>unsigned</li>
+        </ul>
+
+        <h3>Declaration and Initialization</h3>
+        <pre>
+int age;          // Declaration
+age = 18;         // Assignment
+
+float marks = 85.5f;  // Initialization
+char grade = 'A';
+        </pre>
+    </section>
+
+    <section>
+        <h2>10. Constants</h2>
+
+        <h3>Definition</h3>
+        <p>A constant is a value that is not intended to change during program execution.</p>
+
+        <h3>Using const</h3>
+        <pre>
+const int MAX = 100;
+const float PI = 3.14f;
+        </pre>
+
+        <h3>Using #define</h3>
+        <pre>
+#define MAX 100
+#define PI 3.14
+        </pre>
+
+        <p>The const keyword declares a typed object that cannot be modified through that declaration. #define creates a preprocessor macro, which performs textual substitution.</p>
+    </section>
+
+    <section>
+        <h2>11. Storage Size of Data Types</h2>
+
+        <p>The size of a data type depends on the compiler and system architecture. Use sizeof() to check the size in bytes on your system.</p>
+
+        <h3>Example Program</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    printf("int = %zu bytes\n", sizeof(int));
+    printf("char = %zu bytes\n", sizeof(char));
+    printf("float = %zu bytes\n", sizeof(float));
+    printf("double = %zu bytes\n", sizeof(double));
+
+    return 0;
+}
+        </pre>
+
+        <p>On many modern systems, int is 4 bytes, float is 4 bytes, double is 8 bytes, and char is 1 byte. These are common sizes, not universal guarantees for every C implementation.</p>
+    </section>
+
+    <section>
+        <h2>12. Endianness</h2>
+
+        <h3>Definition</h3>
+        <p>Endianness describes the order in which bytes of a multi-byte value are stored in memory.</p>
+
+        <h3>Little Endian</h3>
+        <p>The least significant byte is stored at the lowest memory address.</p>
+
+        <h3>Big Endian</h3>
+        <p>The most significant byte is stored at the lowest memory address.</p>
+
+        <h3>Example</h3>
+        <p>Consider the hexadecimal number 0x12345678 stored as four bytes:</p>
+
+        <table>
+            <tr>
+                <th>Memory Address</th>
+                <th>Little Endian</th>
+                <th>Big Endian</th>
+            </tr>
+            <tr><td>Lowest</td><td>78</td><td>12</td></tr>
+            <tr><td>Next</td><td>56</td><td>34</td></tr>
+            <tr><td>Next</td><td>34</td><td>56</td></tr>
+            <tr><td>Highest</td><td>12</td><td>78</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>13. Operators in C</h2>
+
+        <h3>Arithmetic Operators</h3>
+        <table>
+            <tr><th>Operator</th><th>Meaning</th></tr>
+            <tr><td>+</td><td>Addition</td></tr>
+            <tr><td>-</td><td>Subtraction</td></tr>
+            <tr><td>*</td><td>Multiplication</td></tr>
+            <tr><td>/</td><td>Division</td></tr>
+            <tr><td>%</td><td>Remainder</td></tr>
+        </table>
+
+        <h3>Relational Operators</h3>
+        <table>
+            <tr><th>Operator</th><th>Meaning</th></tr>
+            <tr><td>==</td><td>Equal to</td></tr>
+            <tr><td>!=</td><td>Not equal to</td></tr>
+            <tr><td>&gt;</td><td>Greater than</td></tr>
+            <tr><td>&lt;</td><td>Less than</td></tr>
+            <tr><td>&gt;=</td><td>Greater than or equal to</td></tr>
+            <tr><td>&lt;=</td><td>Less than or equal to</td></tr>
+        </table>
+
+        <h3>Logical Operators</h3>
+        <table>
+            <tr><th>Operator</th><th>Meaning</th></tr>
+            <tr><td>&amp;&amp;</td><td>Logical AND</td></tr>
+            <tr><td>||</td><td>Logical OR</td></tr>
+            <tr><td>!</td><td>Logical NOT</td></tr>
+        </table>
+
+        <h3>Bitwise Operators</h3>
+        <table>
+            <tr><th>Operator</th><th>Meaning</th></tr>
+            <tr><td>&amp;</td><td>Bitwise AND</td></tr>
+            <tr><td>|</td><td>Bitwise OR</td></tr>
+            <tr><td>^</td><td>Bitwise XOR</td></tr>
+            <tr><td>~</td><td>Bitwise NOT</td></tr>
+            <tr><td>&lt;&lt;</td><td>Left shift</td></tr>
+            <tr><td>&gt;&gt;</td><td>Right shift</td></tr>
+        </table>
+
+        <h3>Conditional Operator</h3>
+        <p>The conditional operator ?: is a shorthand for choosing between two expressions based on a condition.</p>
+        <pre>
+int max = (a > b) ? a : b;
+        </pre>
+
+        <h3>Increment and Decrement</h3>
+        <pre>
+i++;  // Increment
+i--;  // Decrement
+        </pre>
+    </section>
+
+    <section>
+        <h2>14. Operator Precedence</h2>
+
+        <p>Operator precedence determines which operators are evaluated first in an expression. Parentheses can be used to make the intended order clear.</p>
+
+        <table>
+            <tr>
+                <th>Precedence</th>
+                <th>Operators</th>
+            </tr>
+            <tr><td>High</td><td>() [] . -&gt;</td></tr>
+            <tr><td></td><td>Unary: ++ -- ! ~ sizeof</td></tr>
+            <tr><td></td><td>* / %</td></tr>
+            <tr><td></td><td>+ -</td></tr>
+            <tr><td></td><td>&lt;&lt; &gt;&gt;</td></tr>
+            <tr><td></td><td>&lt; &lt;= &gt; &gt;=</td></tr>
+            <tr><td></td><td>== !=</td></tr>
+            <tr><td></td><td>&amp;</td></tr>
+            <tr><td></td><td>^</td></tr>
+            <tr><td></td><td>|</td></tr>
+            <tr><td></td><td>&amp;&amp;</td></tr>
+            <tr><td></td><td>||</td></tr>
+            <tr><td></td><td>?:</td></tr>
+            <tr><td></td><td>Assignment operators</td></tr>
+            <tr><td>Low</td><td>,</td></tr>
+        </table>
+
+        <h3>Example</h3>
+        <pre>
+int result = 5 + 3 * 2;
+
+Multiplication happens first:
+result = 5 + 6
+result = 11
+        </pre>
+    </section>
+
+    <section>
+        <h2>15. Type Conversion</h2>
+
+        <h3>Implicit Type Conversion</h3>
+        <p>Implicit conversion happens automatically when C converts one data type into another during an operation or assignment.</p>
+        <pre>
+int a = 5;
+float b = a;
+        </pre>
+
+        <h3>Explicit Type Conversion (Casting)</h3>
+        <p>Explicit conversion is performed by the programmer using a cast operator.</p>
+        <pre>
+int a = 5, b = 2;
+float result = (float)a / b;
+
+// Result = 2.5
+        </pre>
+
+        <h3>Integer Division</h3>
+        <pre>
+int a = 5, b = 2;
+float result = a / b;
+
+// a / b is integer division
+// Result = 2.0
+        </pre>
+    </section>
+
+    <section>
+        <h2>16. Input and Output in C</h2>
+
+        <h3>printf()</h3>
+        <p>printf() is used to display formatted output on the screen.</p>
+        <pre>
+printf("Hello World");
+printf("Age = %d", age);
+        </pre>
+
+        <h3>scanf()</h3>
+        <p>scanf() is used to read formatted input from the user.</p>
+        <pre>
+int age;
+
+printf("Enter age: ");
+scanf("%d", &age);
+        </pre>
+
+        <h3>Common Format Specifiers</h3>
+        <table>
+            <tr>
+                <th>Specifier</th>
+                <th>Data Type / Use</th>
+            </tr>
+            <tr><td>%d</td><td>int</td></tr>
+            <tr><td>%f</td><td>float in printf; float pointer in scanf</td></tr>
+            <tr><td>%lf</td><td>double in scanf</td></tr>
+            <tr><td>%c</td><td>char</td></tr>
+            <tr><td>%s</td><td>Character string</td></tr>
+            <tr><td>%u</td><td>unsigned int</td></tr>
+            <tr><td>%x</td><td>Hexadecimal integer</td></tr>
+            <tr><td>%o</td><td>Octal integer</td></tr>
+        </table>
+
+        <h3>Example Program: Add Two Numbers</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a, b, sum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    sum = a + b;
+
+    printf("Sum = %d", sum);
+
+    return 0;
+}
+        </pre>
+    </section>
+
+    <section>
+        <h2>17. Important Exam Questions</h2>
+
+        <h3>Short Questions</h3>
+        <ol>
+            <li>Define algorithm and write its characteristics.</li>
+            <li>What is a flowchart? Draw common flowchart symbols.</li>
+            <li>Define pseudocode.</li>
+            <li>Differentiate between procedural and structured programming.</li>
+            <li>What are keywords and identifiers in C?</li>
+            <li>What is Hungarian notation?</li>
+            <li>Define data types and constants.</li>
+            <li>What is endianness? Differentiate between little and big endian.</li>
+            <li>Define implicit and explicit type conversion.</li>
+            <li>Explain printf() and scanf().</li>
+        </ol>
+
+        <h3>Long Questions</h3>
+        <ol>
+            <li>Explain the steps involved in problem solving with an example.</li>
+            <li>Write an algorithm and draw a flowchart to add two numbers.</li>
+            <li>Explain the basic structure and features of the C programming language.</li>
+            <li>Explain different data types, constants, and variable declaration in C.</li>
+            <li>Explain arithmetic, relational, logical, bitwise, and conditional operators with examples.</li>
+            <li>Explain operator precedence and associativity with examples.</li>
+            <li>Explain type conversion and type casting with examples.</li>
+            <li>Write a C program to accept two numbers and display their sum.</li>
+            <li>Explain endianness and demonstrate little endian and big endian representation.</li>
+        </ol>
+    </section>
+
+</main>
+
+<footer>
+    <p>Study Hub |  First Year CSE</p>
+</footer>
+
+</body>
+</html>

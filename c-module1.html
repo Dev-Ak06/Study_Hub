@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming - Module 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Module 1: Basics of Computing & Number Representation</h1>
+    <p>C Programming | First Year CSE</p>
+</header>
+
+<main>
+    <a href="c.html">← Back to C Programming</a>
+    <hr>
+
+    <section>
+        <h2>1. History and Generations of Computers</h2>
+
+        <h3>History of Computers</h3>
+        <ul>
+            <li><b>Abacus:</b> Early device used for mathematical calculations.</li>
+            <li><b>Pascaline:</b> Mechanical calculator invented by Blaise Pascal.</li>
+            <li><b>Analytical Engine:</b> Designed by Charles Babbage, considered a concept of a general-purpose computer.</li>
+            <li><b>ENIAC:</b> One of the earliest general-purpose electronic digital computers.</li>
+        </ul>
+
+        <h3>Generations of Computers</h3>
+        <table>
+            <tr>
+                <th>Generation</th>
+                <th>Main Technology</th>
+                <th>Features</th>
+            </tr>
+            <tr>
+                <td>First</td>
+                <td>Vacuum Tubes</td>
+                <td>Large size, high heat, high power consumption</td>
+            </tr>
+            <tr>
+                <td>Second</td>
+                <td>Transistors</td>
+                <td>Smaller, faster, more reliable</td>
+            </tr>
+            <tr>
+                <td>Third</td>
+                <td>Integrated Circuits (ICs)</td>
+                <td>Reduced size and improved performance</td>
+            </tr>
+            <tr>
+                <td>Fourth</td>
+                <td>Microprocessors</td>
+                <td>Personal computers and advanced computing</td>
+            </tr>
+            <tr>
+                <td>Fifth</td>
+                <td>AI-oriented and advanced computing technologies</td>
+                <td>Intelligent systems, natural language processing, and parallel processing</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>2. Classification of Computers</h2>
+
+        <h3>Based on Data Processing</h3>
+        <ul>
+            <li><b>Analog Computer:</b> Processes continuous data such as temperature or pressure.</li>
+            <li><b>Digital Computer:</b> Processes discrete data, usually represented using binary digits.</li>
+            <li><b>Hybrid Computer:</b> Combines features of analog and digital computers.</li>
+        </ul>
+
+        <h3>Based on Size and Processing Capacity</h3>
+        <ul>
+            <li><b>Microcomputer:</b> Small computer designed mainly for individual use, such as a desktop or laptop.</li>
+            <li><b>Minicomputer:</b> Mid-range computer used by multiple users or departments.</li>
+            <li><b>Mainframe Computer:</b> Powerful computer designed to process large amounts of data and support many users.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Computer Architecture</h2>
+
+        <h3>Basic Block Diagram</h3>
+        <pre>
+        Input Unit
+            |
+            v
+    +-------------------+
+    |        CPU        |
+    | +---------------+ |
+    | | Control Unit | |
+    | +---------------+ |
+    | |      ALU      | |
+    | +---------------+ |
+    +-------------------+
+            |
+            v
+       Output Unit
+
+    Memory communicates with the CPU
+        </pre>
+
+        <h3>Input Unit</h3>
+        <p>The input unit accepts data and instructions from the user and sends them to the computer for processing.</p>
+        <p>Examples: Keyboard, mouse, scanner.</p>
+
+        <h3>Output Unit</h3>
+        <p>The output unit presents processed information to the user.</p>
+        <p>Examples: Monitor, printer, speakers.</p>
+
+        <h3>CPU (Central Processing Unit)</h3>
+        <ul>
+            <li><b>ALU:</b> Performs arithmetic and logical operations.</li>
+            <li><b>Control Unit:</b> Controls and coordinates computer operations.</li>
+            <li><b>Registers:</b> Small, fast storage locations inside the CPU.</li>
+        </ul>
+
+        <h3>Memory</h3>
+        <table>
+            <tr>
+                <th>Memory Type</th>
+                <th>Description</th>
+                <th>Examples</th>
+            </tr>
+            <tr>
+                <td>Primary Memory</td>
+                <td>Memory directly accessible by the CPU; generally faster</td>
+                <td>RAM, ROM</td>
+            </tr>
+            <tr>
+                <td>Secondary Memory</td>
+                <td>Long-term data storage</td>
+                <td>HDD, SSD, pen drive</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>4. Number Systems</h2>
+
+        <p>A number system represents numbers using a set of digits and a base (radix).</p>
+
+        <table>
+            <tr>
+                <th>Number System</th>
+                <th>Base</th>
+                <th>Digits</th>
+            </tr>
+            <tr>
+                <td>Binary</td>
+                <td>2</td>
+                <td>0, 1</td>
+            </tr>
+            <tr>
+                <td>Octal</td>
+                <td>8</td>
+                <td>0 to 7</td>
+            </tr>
+            <tr>
+                <td>Decimal</td>
+                <td>10</td>
+                <td>0 to 9</td>
+            </tr>
+            <tr>
+                <td>Hexadecimal</td>
+                <td>16</td>
+                <td>0 to 9, A to F</td>
+            </tr>
+        </table>
+
+        <h3>Decimal to Binary</h3>
+        <p>Convert decimal 13 to binary by repeated division by 2:</p>
+        <pre>
+13 ÷ 2 = 6 remainder 1
+ 6 ÷ 2 = 3 remainder 0
+ 3 ÷ 2 = 1 remainder 1
+ 1 ÷ 2 = 0 remainder 1
+
+Read remainders from bottom to top:
+(13)10 = (1101)2
+        </pre>
+
+        <h3>Binary to Decimal</h3>
+        <p>Multiply each digit by its positional power of 2.</p>
+        <pre>
+(1011)2
+
+= 1 × 2³ + 0 × 2² + 1 × 2¹ + 1 × 2⁰
+= 8 + 0 + 2 + 1
+= (11)10
+        </pre>
+
+        <h3>Binary to Octal</h3>
+        <p>Group binary digits into sets of three from the right.</p>
+        <pre>
+(110101)2
+= 110 101
+= 6   5
+= (65)8
+        </pre>
+
+        <h3>Binary to Hexadecimal</h3>
+        <p>Group binary digits into sets of four from the right.</p>
+        <pre>
+(10111100)2
+= 1011 1100
+= B    C
+= (BC)16
+        </pre>
+
+        <h3>Hexadecimal Digits</h3>
+        <table>
+            <tr>
+                <th>Decimal</th>
+                <th>Hexadecimal</th>
+            </tr>
+            <tr><td>10</td><td>A</td></tr>
+            <tr><td>11</td><td>B</td></tr>
+            <tr><td>12</td><td>C</td></tr>
+            <tr><td>13</td><td>D</td></tr>
+            <tr><td>14</td><td>E</td></tr>
+            <tr><td>15</td><td>F</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>5. Signed Number Representation</h2>
+
+        <h3>Sign-Magnitude Representation</h3>
+        <p>The most significant bit represents the sign. Usually, 0 indicates positive and 1 indicates negative. The remaining bits represent the magnitude.</p>
+
+        <h3>1's Complement</h3>
+        <p>To find the 1's complement of a binary number, invert every bit: 0 becomes 1 and 1 becomes 0.</p>
+        <pre>
+Positive 5 in 8 bits:
+00000101
+
+1's complement:
+11111010
+        </pre>
+
+        <h3>2's Complement</h3>
+        <p>To find the 2's complement, invert every bit and add 1.</p>
+        <pre>
+Positive 5:
+00000101
+
+Invert bits:
+11111010
+
+Add 1:
+11111011
+
+Therefore, -5 in 8-bit 2's complement:
+11111011
+        </pre>
+
+        <h3>Advantages of 2's Complement</h3>
+        <ul>
+            <li>Only one representation of zero.</li>
+            <li>Simplifies binary addition and subtraction.</li>
+            <li>Widely used for signed integer representation.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6. Floating Point Representation – IEEE 754</h2>
+
+        <p>IEEE 754 is a standard used to represent floating-point numbers in computers.</p>
+
+        <h3>Single Precision (32-bit)</h3>
+        <table>
+            <tr>
+                <th>Part</th>
+                <th>Bits</th>
+            </tr>
+            <tr>
+                <td>Sign</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>Exponent</td>
+                <td>8</td>
+            </tr>
+            <tr>
+                <td>Fraction (Mantissa)</td>
+                <td>23</td>
+            </tr>
+        </table>
+
+        <h3>Double Precision (64-bit)</h3>
+        <table>
+            <tr>
+                <th>Part</th>
+                <th>Bits</th>
+            </tr>
+            <tr>
+                <td>Sign</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>Exponent</td>
+                <td>11</td>
+            </tr>
+            <tr>
+                <td>Fraction (Mantissa)</td>
+                <td>52</td>
+            </tr>
+        </table>
+
+        <p>For a normalized binary floating-point number, the value is represented using:</p>
+        <pre>
+(-1)^sign × 1.fraction × 2^(exponent - bias)
+
+Single precision bias = 127
+Double precision bias = 1023
+        </pre>
+
+        <p>The sign bit determines the sign, the exponent stores the scaled power of 2, and the fraction stores the significant digits.</p>
+    </section>
+
+    <section>
+        <h2>7. ASCII Codes</h2>
+
+        <p>ASCII stands for American Standard Code for Information Interchange. It assigns numeric codes to characters.</p>
+
+        <table>
+            <tr>
+                <th>Character</th>
+                <th>Decimal ASCII</th>
+            </tr>
+            <tr><td>A</td><td>65</td></tr>
+            <tr><td>Z</td><td>90</td></tr>
+            <tr><td>a</td><td>97</td></tr>
+            <tr><td>z</td><td>122</td></tr>
+            <tr><td>0</td><td>48</td></tr>
+            <tr><td>9</td><td>57</td></tr>
+            <tr><td>Space</td><td>32</td></tr>
+        </table>
+
+        <p>ASCII is a character encoding system used to represent letters, digits, symbols, and control characters.</p>
+    </section>
+
+    <section>
+        <h2>8. Compiler, Interpreter, and Assembler</h2>
+
+        <table>
+            <tr>
+                <th>Translator</th>
+                <th>Function</th>
+            </tr>
+            <tr>
+                <td>Compiler</td>
+                <td>Translates a high-level program into machine code or another lower-level form before execution.</td>
+            </tr>
+            <tr>
+                <td>Interpreter</td>
+                <td>Executes a program through interpretation, commonly translating and executing statements or instructions during runtime.</td>
+            </tr>
+            <tr>
+                <td>Assembler</td>
+                <td>Translates assembly language into machine code.</td>
+            </tr>
+        </table>
+
+        <h3>Compiler vs Interpreter</h3>
+        <ul>
+            <li>A compiler typically translates a program before execution.</li>
+            <li>An interpreter generally performs translation and execution as the program runs.</li>
+            <li>Both are used to run programs written in programming languages.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>9. Important Exam Questions</h2>
+
+        <h3>Short Questions</h3>
+        <ol>
+            <li>Define computer and explain its basic functions.</li>
+            <li>What are the five generations of computers?</li>
+            <li>Differentiate between analog, digital, and hybrid computers.</li>
+            <li>What is the CPU? Explain its components.</li>
+            <li>Differentiate between primary and secondary memory.</li>
+            <li>What is 1's complement and 2's complement?</li>
+            <li>What is ASCII?</li>
+            <li>Define compiler, interpreter, and assembler.</li>
+        </ol>
+
+        <h3>Long Questions</h3>
+        <ol>
+            <li>Explain the generations of computers with their technologies and features.</li>
+            <li>Draw and explain the block diagram of a computer.</li>
+            <li>Explain the different classifications of computers.</li>
+            <li>Convert numbers between binary, octal, decimal, and hexadecimal systems.</li>
+            <li>Explain signed number representation with 1's and 2's complement examples.</li>
+            <li>Explain IEEE 754 single and double precision floating-point representation.</li>
+            <li>Compare compiler, interpreter, and assembler.</li>
+        </ol>
+    </section>
+
+</main>
+
+<footer>
+    <p>Study Hub | First Year CSE</p>
+</footer>
+
+</body>
+</html>

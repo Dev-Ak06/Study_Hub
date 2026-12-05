@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming - Module 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Module 3: Control Structures & Program Design</h1>
+    <p>C Programming | AEC First Year CSE</p>
+</header>
+
+<main>
+    <a href="c.html">← Back to C Programming</a>
+    <hr>
+
+    <section>
+        <h2>1. Control Structures</h2>
+
+        <h3>Definition</h3>
+        <p>Control structures are statements that control the flow of execution of a program based on conditions, repetition, or transfer of control.</p>
+
+        <h3>Types of Control Structures</h3>
+        <ul>
+            <li><b>Sequential:</b> Statements execute one after another.</li>
+            <li><b>Selection:</b> A decision is made based on a condition.</li>
+            <li><b>Iteration:</b> Statements are repeated using loops.</li>
+            <li><b>Jump:</b> Transfers program control to another location.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. if Statement</h2>
+
+        <h3>Definition</h3>
+        <p>The if statement executes a block of code only when the specified condition is true.</p>
+
+        <h3>Syntax</h3>
+        <pre>
+if (condition)
+{
+    statements;
+}
+        </pre>
+
+        <h3>Example: Check Positive Number</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n > 0)
+    {
+        printf("Positive number");
+    }
+
+    return 0;
+}
+        </pre>
+    </section>
+
+    <section>
+        <h2>3. if-else Statement</h2>
+
+        <h3>Definition</h3>
+        <p>The if-else statement executes one block when the condition is true and another block when the condition is false.</p>
+
+        <h3>Syntax</h3>
+        <pre>
+if (condition)
+{
+    statements1;
+}
+else
+{
+    statements2;
+}
+        </pre>
+
+        <h3>Example: Even or Odd</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n % 2 == 0)
+    {
+        printf("Even");
+    }
+    else
+    {
+        printf("Odd");
+    }
+
+    return 0;
+}
+        </pre>
+    </section>
+
+    <section>
+        <h2>4. Nested if and else-if Ladder</h2>
+
+        <h3>Nested if</h3>
+        <p>A nested if is an if statement placed inside another if or else block.</p>
+
+        <h3>Example: Find the Largest of Three Numbers</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a, b, c;
+
+    scanf("%d %d %d", &a, &b, &c);
+
+    if (a >= b)
+    {
+        if (a >= c)
+            printf("Largest = %d", a);
+        else
+            printf("Largest = %d", c);
+    }
+    else
+    {
+        if (b >= c)
+            printf("Largest = %d", b);
+        else
+            printf("Largest = %d", c);
+    }
+
+    return 0;
+}
+        </pre>
+
+        <h3>else-if Ladder</h3>
+        <p>An else-if ladder checks multiple conditions in sequence. The first true condition executes its block.</p>
+
+        <h3>Example: Grade Calculation</h3>
+        <pre>
+if (marks >= 90)
+    printf("Grade A");
+else if (marks >= 80)
+    printf("Grade B");
+else if (marks >= 70)
+    printf("Grade C");
+else if (marks >= 40)
+    printf("Pass");
+else
+    printf("Fail");
+        </pre>
+    </section>
+
+    <section>
+        <h2>5. switch Statement</h2>
+
+        <h3>Definition</h3>
+        <p>The switch statement selects one block of code from multiple alternatives based on the value of an integral expression.</p>
+
+        <h3>Syntax</h3>
+        <pre>
+switch (expression)
+{
+    case constant1:
+        statements;
+        break;
+
+    case constant2:
+        statements;
+        break;
+
+    default:
+        statements;
+}
+        </pre>
+
+        <h3>Example: Simple Calculator</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a, b;
+    char op;
+
+    printf("Enter operator (+, -, *, /): ");
+    scanf(" %c", &op);
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    switch (op)
+    {
+        case '+':
+            printf("Result = %d", a + b);
+            break;
+
+        case '-':
+            printf("Result = %d", a - b);
+            break;
+
+        case '*':
+            printf("Result = %d", a * b);
+            break;
+
+        case '/':
+            if (b != 0)
+                printf("Result = %d", a / b);
+            else
+                printf("Division by zero is not allowed");
+            break;
+
+        default:
+            printf("Invalid operator");
+    }
+
+    return 0;
+}
+        </pre>
+
+        <h3>Important Points</h3>
+        <ul>
+            <li>case labels must use constant expressions.</li>
+            <li>break prevents execution from falling through to the next case.</li>
+            <li>default executes when no case matches.</li>
+            <li>switch commonly works with integer, character, and enumeration values.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6. Loops in C</h2>
+
+        <h3>Definition</h3>
+        <p>A loop is a control structure used to execute a statement or block repeatedly while a condition is satisfied or until a condition changes.</p>
+
+        <h3>Types of Loops</h3>
+        <ul>
+            <li>while loop</li>
+            <li>for loop</li>
+            <li>do-while loop</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>7. while Loop</h2>
+
+        <h3>Definition</h3>
+        <p>The while loop is an entry-controlled loop. It checks the condition before executing the loop body.</p>
+
+        <h3>Syntax</h3>
+        <pre>
+while (condition)
+{
+    statements;
+}
+        </pre>
+
+        <h3>Example: Print 1 to 5</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i = 1;
+
+    while (i <= 5)
+    {
+        printf("%d ", i);
+        i++;
+    }
+
+    return 0;
+}
+        </pre>
+
+        <h3>Output</h3>
+        <pre>
+1 2 3 4 5
+        </pre>
+    </section>
+
+    <section>
+        <h2>8. for Loop</h2>
+
+        <h3>Definition</h3>
+        <p>The for loop is an entry-controlled loop commonly used when the number of repetitions is known or managed by an initialization, condition, and update expression.</p>
+
+        <h3>Syntax</h3>
+        <pre>
+for (initialization; condition; update)
+{
+    statements;
+}
+        </pre>
+
+        <h3>Example: Print 1 to 5</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i;
+
+    for (i = 1; i <= 5; i++)
+    {
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+        </pre>
+
+        <h3>Working</h3>
+        <ol>
+            <li>Initialization runs once.</li>
+            <li>The condition is checked.</li>
+            <li>If true, the loop body executes.</li>
+            <li>The update expression executes.</li>
+            <li>The condition is checked again.</li>
+            <li>The loop ends when the condition becomes false.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>9. do-while Loop</h2>
+
+        <h3>Definition</h3>
+        <p>The do-while loop is an exit-controlled loop. It executes the body first and checks the condition afterward.</p>
+
+        <h3>Syntax</h3>
+        <pre>
+do
+{
+    statements;
+}
+while (condition);
+        </pre>
+
+        <h3>Example</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i = 1;
+
+    do
+    {
+        printf("%d ", i);
+        i++;
+    }
+    while (i <= 5);
+
+    return 0;
+}
+        </pre>
+
+        <h3>Important Point</h3>
+        <p>The do-while loop executes at least once, even if its condition is initially false.</p>
+    </section>
+
+    <section>
+        <h2>10. Difference Between Loops</h2>
+
+        <table>
+            <tr>
+                <th>while</th>
+                <th>for</th>
+                <th>do-while</th>
+            </tr>
+            <tr>
+                <td>Condition checked first</td>
+                <td>Condition checked first</td>
+                <td>Condition checked after body</td>
+            </tr>
+            <tr>
+                <td>May execute zero times</td>
+                <td>May execute zero times</td>
+                <td>Executes at least once</td>
+            </tr>
+            <tr>
+                <td>Initialization usually separate</td>
+                <td>Initialization, condition, and update in loop header</td>
+                <td>Initialization usually separate</td>
+            </tr>
+            <tr>
+                <td>Useful when repetitions depend on a condition</td>
+                <td>Useful for counter-controlled repetition</td>
+                <td>Useful when body must run before condition check</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>11. break and continue</h2>
+
+        <h3>break Statement</h3>
+        <p>The break statement immediately terminates the nearest enclosing loop or switch statement.</p>
+
+        <h3>Example</h3>
+        <pre>
+for (int i = 1; i <= 10; i++)
+{
+    if (i == 5)
+        break;
+
+    printf("%d ", i);
+}
+        </pre>
+
+        <h3>Output</h3>
+        <pre>
+1 2 3 4
+        </pre>
+
+        <h3>continue Statement</h3>
+        <p>The continue statement skips the remaining statements in the current loop iteration and proceeds to the next iteration.</p>
+
+        <h3>Example: Print Odd Numbers</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i;
+
+    for (i = 1; i <= 10; i++)
+    {
+        if (i % 2 == 0)
+            continue;
+
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+        </pre>
+
+        <h3>Output</h3>
+        <pre>
+1 3 5 7 9
+        </pre>
+    </section>
+
+    <section>
+        <h2>12. goto and Labels</h2>
+
+        <h3>Definition</h3>
+        <p>The goto statement transfers program control directly to a labeled statement within the same function.</p>
+
+        <h3>Syntax</h3>
+        <pre>
+goto label;
+
+label:
+    statements;
+        </pre>
+
+        <h3>Example</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i = 1;
+
+start:
+    printf("%d ", i);
+    i++;
+
+    if (i <= 5)
+        goto start;
+
+    return 0;
+}
+        </pre>
+
+        <h3>Output</h3>
+        <pre>
+1 2 3 4 5
+        </pre>
+
+        <h3>Structured vs Unstructured Programming</h3>
+        <ul>
+            <li><b>Structured programming:</b> Uses sequence, selection, loops, and functions to organize program flow.</li>
+            <li><b>Unstructured programming:</b> May use frequent arbitrary jumps that make program flow harder to follow.</li>
+            <li><b>goto:</b> Can make code difficult to maintain if used excessively.</li>
+        </ul>
+
+        <p>goto may be useful in limited cases, but normal control structures are generally preferred for readability and maintainability.</p>
+    </section>
+
+    <section>
+        <h2>13. Functions in C</h2>
+
+        <h3>Definition</h3>
+        <p>A function is a named block of code designed to perform a specific task. It can receive arguments and may return a value.</p>
+
+        <h3>Advantages of Functions</h3>
+        <ul>
+            <li>Code reusability.</li>
+            <li>Reduces repetition.</li>
+            <li>Improves readability.</li>
+            <li>Makes testing and debugging easier.</li>
+            <li>Supports modular program design.</li>
+        </ul>
+
+        <h3>Three Main Parts of a Function</h3>
+        <ul>
+            <li><b>Declaration / Prototype:</b> Tells the compiler about the function name, return type, and parameters.</li>
+            <li><b>Definition:</b> Contains the actual function body.</li>
+            <li><b>Call:</b> Invokes the function to execute its code.</li>
+        </ul>
+
+        <h3>Function Prototype</h3>
+        <pre>
+int add(int, int);
+        </pre>
+
+        <h3>Function Definition</h3>
+        <pre>
+int add(int a, int b)
+{
+    return a + b;
+}
+        </pre>
+
+        <h3>Function Call</h3>
+        <pre>
+sum = add(10, 20);
+        </pre>
+
+        <h3>Complete Example</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int add(int, int);
+
+int main()
+{
+    int result;
+
+    result = add(10, 20);
+
+    printf("Sum = %d", result);
+
+    return 0;
+}
+
+int add(int a, int b)
+{
+    return a + b;
+}
+        </pre>
+    </section>
+
+    <section>
+        <h2>14. Function Parameters and Return Types</h2>
+
+        <h3>Parameters</h3>
+        <p>Parameters allow a function to receive data from the calling function.</p>
+
+        <h3>Return Type</h3>
+        <p>The return type specifies the type of value a function returns to its caller. A function declared void does not return a value.</p>
+
+        <table>
+            <tr>
+                <th>Function Type</th>
+                <th>Example</th>
+            </tr>
+            <tr>
+                <td>No arguments, no return value</td>
+                <td>void display(void);</td>
+            </tr>
+            <tr>
+                <td>Arguments, no return value</td>
+                <td>void sum(int, int);</td>
+            </tr>
+            <tr>
+                <td>No arguments, return value</td>
+                <td>int getNumber(void);</td>
+            </tr>
+            <tr>
+                <td>Arguments and return value</td>
+                <td>int add(int, int);</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>15. Parameter Passing</h2>
+
+        <h3>Call by Value</h3>
+        <p>In C, arguments are passed by value. The function receives copies of the argument values, so modifying its parameters does not directly modify the original variables.</p>
+
+        <h3>Example</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+void change(int x)
+{
+    x = 100;
+}
+
+int main()
+{
+    int a = 10;
+
+    change(a);
+
+    printf("%d", a);
+
+    return 0;
+}
+        </pre>
+
+        <h3>Output</h3>
+        <pre>
+10
+        </pre>
+
+        <h3>Using Pointers to Modify Original Values</h3>
+        <p>A function can receive a pointer to an object and modify that object through the pointer.</p>
+        <pre>
+#include &lt;stdio.h&gt;
+
+void change(int *x)
+{
+    *x = 100;
+}
+
+int main()
+{
+    int a = 10;
+
+    change(&a);
+
+    printf("%d", a);
+
+    return 0;
+}
+        </pre>
+
+        <h3>Output</h3>
+        <pre>
+100
+        </pre>
+
+        <p>C does not have true call-by-reference parameter passing. Passing a pointer by value allows a function to access and modify the pointed-to object.</p>
+    </section>
+
+    <section>
+        <h2>16. Recursion</h2>
+
+        <h3>Definition</h3>
+        <p>Recursion is a programming technique in which a function calls itself directly or indirectly to solve a problem.</p>
+
+        <h3>Important Parts</h3>
+        <ul>
+            <li><b>Base Case:</b> Stops further recursive calls.</li>
+            <li><b>Recursive Case:</b> Calls the function again with a smaller or simpler problem.</li>
+        </ul>
+
+        <h3>Example: Factorial Using Recursion</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int factorial(int n)
+{
+    if (n == 0 || n == 1)
+        return 1;
+
+    return n * factorial(n - 1);
+}
+
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    printf("Factorial = %d", factorial(n));
+
+    return 0;
+}
+        </pre>
+
+        <h3>Working</h3>
+        <pre>
+factorial(4)
+= 4 * factorial(3)
+= 4 * 3 * factorial(2)
+= 4 * 3 * 2 * factorial(1)
+= 4 * 3 * 2 * 1
+= 24
+        </pre>
+
+        <h3>Advantages and Disadvantages</h3>
+        <ul>
+            <li>Can simplify problems with recursive structure.</li>
+            <li>May produce concise and clear solutions.</li>
+            <li>Uses additional stack memory for function calls.</li>
+            <li>Can be slower than an iterative solution in some cases.</li>
+            <li>Missing a base case may cause unbounded recursion.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>17. Storage Classes in C</h2>
+
+        <h3>Definition</h3>
+        <p>Storage classes influence the scope, lifetime, linkage, and storage characteristics of identifiers in C.</p>
+
+        <table>
+            <tr>
+                <th>Storage Class</th>
+                <th>General Description</th>
+            </tr>
+            <tr>
+                <td>auto</td>
+                <td>Default storage class for ordinary local variables in a block; automatic storage duration.</td>
+            </tr>
+            <tr>
+                <td>static</td>
+                <td>Preserves an object's value throughout program execution. A file-scope static name has internal linkage.</td>
+            </tr>
+            <tr>
+                <td>extern</td>
+                <td>Declares an object or function that may be defined elsewhere; commonly used to refer to a global definition in another source file.</td>
+            </tr>
+            <tr>
+                <td>register</td>
+                <td>Suggests that a variable may benefit from fast access. The compiler may ignore the suggestion.</td>
+            </tr>
+        </table>
+
+        <h3>auto Example</h3>
+        <pre>
+int main()
+{
+    auto int x = 10;
+
+    printf("%d", x);
+
+    return 0;
+}
+        </pre>
+
+        <h3>static Example</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+void count()
+{
+    static int x = 0;
+
+    x++;
+    printf("%d ", x);
+}
+
+int main()
+{
+    count();
+    count();
+    count();
+
+    return 0;
+}
+        </pre>
+
+        <h3>Output</h3>
+        <pre>
+1 2 3
+        </pre>
+
+        <h3>extern Example</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+int total = 50;
+
+int main()
+{
+    extern int total;
+
+    printf("%d", total);
+
+    return 0;
+}
+        </pre>
+
+        <h3>register Example</h3>
+        <pre>
+int main()
+{
+    register int i;
+
+    for (i = 0; i < 5; i++)
+    {
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+        </pre>
+    </section>
+
+    <section>
+        <h2>18. Preprocessor Directives</h2>
+
+        <h3>Definition</h3>
+        <p>Preprocessor directives are instructions processed before the main compilation stage. They begin with the # symbol.</p>
+
+        <h3>Common Directives</h3>
+        <table>
+            <tr>
+                <th>Directive</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>#include</td>
+                <td>Includes header file contents or declarations.</td>
+            </tr>
+            <tr>
+                <td>#define</td>
+                <td>Defines macros.</td>
+            </tr>
+            <tr>
+                <td>#undef</td>
+                <td>Removes a macro definition.</td>
+            </tr>
+            <tr>
+                <td>#ifdef</td>
+                <td>Checks whether a macro is defined.</td>
+            </tr>
+            <tr>
+                <td>#ifndef</td>
+                <td>Checks whether a macro is not defined.</td>
+            </tr>
+            <tr>
+                <td>#if</td>
+                <td>Compiles code conditionally based on a preprocessor expression.</td>
+            </tr>
+            <tr>
+                <td>#else</td>
+                <td>Alternative branch in a conditional directive.</td>
+            </tr>
+            <tr>
+                <td>#endif</td>
+                <td>Ends a conditional preprocessing block.</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>19. Macros in C</h2>
+
+        <h3>Definition</h3>
+        <p>A macro is a name defined using #define that the preprocessor replaces with its associated text before compilation.</p>
+
+        <h3>Object-like Macro</h3>
+        <pre>
+#define PI 3.14
+#define MAX 100
+        </pre>
+
+        <h3>Function-like Macro</h3>
+        <pre>
+#define SQUARE(x) ((x) * (x))
+        </pre>
+
+        <h3>Example</h3>
+        <pre>
+#include &lt;stdio.h&gt;
+
+#define SQUARE(x) ((x) * (x))
+
+int main()
+{
+    int n = 5;
+
+    printf("Square = %d", SQUARE(n));
+
+    return 0;
+}
+        </pre>
+
+        <h3>Output</h3>
+        <pre>
+Square = 25
+        </pre>
+
+        <h3>Important Points</h3>
+        <ul>
+            <li>Macros are processed before compilation.</li>
+            <li>They perform textual substitution.</li>
+            <li>Parentheses help prevent precedence errors.</li>
+            <li>Function-like macros can evaluate arguments m
